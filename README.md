@@ -479,3 +479,60 @@ MongoDB
 این معماری باعث می‌شود سیستم از نظر سرعت، نظم اطلاعات، انعطاف‌پذیری و قابلیت توسعه عملکرد مناسبی داشته باشد.
 
 ---
+<div dir="rtl">
+#فعالیت فصل ۸
+# 📊 AI Feature Design: ساخت خودکار پاورپوینت
+
+## معرفی قابلیت
+کاربر موضوع، مخاطب و تعداد اسلاید را وارد می‌کند. AI ساختار اسلایدها را به‌صورت JSON تولید می‌کند و بعد از Validation، یک فایل `.pptx` ساخته می‌شود.
+
+## Input
+```json
+{
+  "topic": "مقدمه‌ای بر هوش مصنوعی مولد",
+  "audience": "دانشجویان",
+  "num_slides": 5
+}
+```
+
+## Prompt
+```text
+You are a presentation designer.
+Create a presentation about: {topic}
+Audience: {audience}
+Number of slides: {num_slides}
+Write in Persian.
+Respond ONLY with valid JSON in this format:
+{"slides": [{"title": "...", "bullets": ["...", "...", "..."]}]}
+Each slide must have 3 to 5 short bullets.
+```
+
+## Output
+```json
+{
+  "slides": [
+    {
+      "title": "هوش مصنوعی مولد چیست؟",
+      "bullets": ["تولید متن و تصویر", "یادگیری از داده", "تفاوت با AI سنتی"]
+    }
+  ]
+}
+```
+خروجی نهایی: فایل `presentation.pptx`
+
+## Validation
+| بررسی | اقدام در صورت خطا |
+|-------|-------------------|
+| JSON معتبر باشد | تلاش مجدد |
+| تعداد اسلایدها برابر `num_slides` باشد | تلاش مجدد |
+| هر اسلاید ۳ تا ۵ بولت داشته باشد | تلاش مجدد |
+| بازبینی نهایی توسط کاربر | ویرایش دستی |
+
+## نحوه نمایش در Demo
+1. معرفی مسئله: ساخت اسکلت ارائه زمان‌بر است.
+2. نمایش Input و Prompt.
+3. اجرای قابلیت و نمایش JSON خروجی.
+4. باز کردن فایل `presentation.pptx`.
+5. نشان دادن Validation با یک ورودی نامعتبر (مثلاً ۲۰ اسلاید).
+
+</div>
